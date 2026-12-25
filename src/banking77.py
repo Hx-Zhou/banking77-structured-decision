@@ -10,6 +10,11 @@ from typing import Any
 import pyarrow.parquet as pq
 
 
+ANSWER_INSTRUCTION = "Select one option. Answer only with its bracketed numeric identifier."
+ANSWER_PREFIX = "Best answer: ["
+ANSWER_END = "]"
+
+
 @dataclass(frozen=True)
 class Prediction:
     prediction_id: int
@@ -47,18 +52,17 @@ def option_number_to_label_id(option_number: int, option_count: int) -> int | No
     return None
 
 
-def encode_prompt(
-    tokenizer: Any, text: str, labels: list[str], instruction: str
-) -> list[int]:
+def encode_prompt(tokenizer: Any, text: str, labels: list[str]) -> list[int]:
     options = "\n".join(
         f"[{label_id_to_option_number(label_id)}] {label}"
         for label_id, label in enumerate(labels)
     )
-    prompt_body = f"State:\n{text}\n\nOptions:\n{options}\n\n{instruction}"
-    return tokenizer.apply_chat_template(
+    prompt_body = f"State:\n{text}\n\nOptions:\n{options}\n\n{ANSWER_INSTRUCTION}"
+    prompt_ids = tokenizer.apply_chat_template(
         [{"role": "user", "content": prompt_body}],
         tokenize=True,
         add_generation_prompt=True,
         enable_thinking=False,
         return_tensors=None,
     )
+    return prompt_ids + tokenizer.encode(ANSWER_PREFIX, add_special_tokens=False)

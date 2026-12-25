@@ -8,17 +8,13 @@ from typing import Any
 
 import torch
 
-from .banking77 import StructuredPrediction, encode_prompt, label_id_to_option_number
-
-
-INSTRUCTION = "Select one option. Answer only with its bracketed numeric identifier."
-ANSWER_PREFIX = "Best answer: ["
+from .banking77 import ANSWER_END, StructuredPrediction, encode_prompt, label_id_to_option_number
 
 
 def candidate_token_sequences(tokenizer: Any, labels: list[str]) -> list[list[int]]:
     # Sequence index is the dataset label ID; displayed option numbers start at 1.
     return [
-        tokenizer.encode(f"{label_id_to_option_number(label_id)}]", add_special_tokens=False)
+        tokenizer.encode(f"{label_id_to_option_number(label_id)}{ANSWER_END}", add_special_tokens=False)
         for label_id in range(len(labels))
     ]
 
@@ -71,8 +67,7 @@ def run_structured_probability(
         if is_cuda:
             torch.cuda.synchronize(device)
         start = time.perf_counter()
-        prompt_ids = encode_prompt(tokenizer, text, labels, INSTRUCTION)
-        prompt_ids += tokenizer.encode(ANSWER_PREFIX, add_special_tokens=False)
+        prompt_ids = encode_prompt(tokenizer, text, labels)
         scores = score_candidates(model, prompt_ids, candidates, device, candidate_batch_size)
         probabilities = torch.softmax(scores.double(), dim=0).tolist()
         prediction = max(range(len(probabilities)), key=probabilities.__getitem__)

@@ -8,25 +8,18 @@ from typing import Any
 
 import torch
 
-from .banking77 import TextPrediction, encode_prompt, option_number_to_label_id
+from .banking77 import ANSWER_END, TextPrediction, encode_prompt, option_number_to_label_id
 
 
-INSTRUCTION = (
-    "Select one option. Reply with the option number only, using digits without brackets."
-)
-GENERATED_OPTION = re.compile(
-    r"(?:(?:option|answer)(?:\s*:\s*|\s+))?"
-    r"(?:([1-9][0-9]?)|\[\s*([1-9][0-9]?)\s*\])",
-    re.IGNORECASE,
-)
+GENERATED_SUFFIX = re.compile(rf"([1-9][0-9]?){re.escape(ANSWER_END)}")
 
 
 def parse_generated_option(generated: str, option_count: int) -> int | None:
-    """Map a single generated option number to its zero-based label ID."""
-    match = GENERATED_OPTION.fullmatch(generated.strip())
+    """Map a generated suffix such as `63]` to its zero-based label ID."""
+    match = GENERATED_SUFFIX.fullmatch(generated.strip())
     if match is None:
         return None
-    option_number = int(match[1] or match[2])
+    option_number = int(match[1])
     return option_number_to_label_id(option_number, option_count)
 
 
@@ -45,7 +38,7 @@ def run_text_generation(
         if is_cuda:
             torch.cuda.synchronize(device)
         start = time.perf_counter()
-        prompt_ids = encode_prompt(tokenizer, text, labels, INSTRUCTION)
+        prompt_ids = encode_prompt(tokenizer, text, labels)
         input_ids = torch.tensor([prompt_ids], dtype=torch.long, device=device)
         attention_mask = torch.ones_like(input_ids)
 
@@ -56,6 +49,8 @@ def run_text_generation(
                 max_new_tokens=max_new_tokens,
                 do_sample=False,
                 num_beams=1,
+                stop_strings=[ANSWER_END],
+                tokenizer=tokenizer,
                 pad_token_id=tokenizer.eos_token_id,
             )
         generated = tokenizer.decode(output_ids[0, input_ids.shape[1]:], skip_special_tokens=True)
