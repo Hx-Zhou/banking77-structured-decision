@@ -22,28 +22,38 @@ python src/run_baselines.py --device cuda
 
 ## 华为云环境配置
 
-以下命令适用于 ModelArts 的 PyTorch 2.1.0 / CUDA 12.1 / Python 3.10 镜像和 Tesla V100S 32 GB。将仓库和虚拟环境都放在持久化目录 `/home/ma-user/work` 下。项目需要 PyTorch 2.5.1 或更新版本，在独立环境中锁定 `2.5.1+cu121` 可以避免升级镜像自带的 PyTorch 及其配套依赖。
+以下步骤适用于 ModelArts 的 PyTorch 2.1.0 / CUDA 12.1 / Python 3.10 镜像和 Tesla V100S 32 GB。仓库、模型和实验结果放在持久卷 `/home/ma-user/work`。虚拟环境装在 `/home/ma-user/venvs/banking77`，通过保存自定义镜像保留。项目需要 PyTorch 2.5.1 或更新版本，此处在独立环境中锁定 `2.5.1+cu121`，以兼容 CUDA 12.1 并保留镜像自带的环境。
 
-**首次安装**。在 Jupyter 终端进入已拉取的仓库，创建并激活虚拟环境。
+### 创建环境并安装依赖
+
+在 Jupyter 终端进入仓库。安装前检查容器目录、持久卷和临时目录的剩余空间。PyTorch 的 CUDA 依赖在下载解包和安装时都需要磁盘空间。
 
 ```bash
 cd /home/ma-user/work/banking77-structured-decision
-python -m venv /home/ma-user/work/venvs/banking77 && \
-  source /home/ma-user/work/venvs/banking77/bin/activate
+df -h /home/ma-user /home/ma-user/work "${TMPDIR:-/tmp}"
+python -m venv /home/ma-user/venvs/banking77 && \
+  source /home/ma-user/venvs/banking77/bin/activate
 ```
 
-确认终端显示 `(banking77)` 后安装依赖并检查 CUDA。
+确认终端显示 `(banking77)` 后，先从 CUDA 12.1 专用源安装 PyTorch，再用华为云 PyPI 镜像安装项目依赖。两步都锁定同一个 PyTorch 版本，并关闭 pip 下载缓存。
 
 ```bash
-python -m pip install 'torch==2.5.1+cu121' --index-url https://download.pytorch.org/whl/cu121
-python -m pip install -r requirements.txt 'torch==2.5.1+cu121'
+python -m pip install --no-cache-dir 'torch==2.5.1+cu121' \
+  --index-url https://download.pytorch.org/whl/cu121 &&
+python -m pip install --no-cache-dir -r requirements.txt 'torch==2.5.1+cu121' \
+  --index-url https://mirrors.huaweicloud.com/repository/pypi/simple/ &&
 python -m pip check
+```
+
+若 PyTorch 官方源下载较慢，可试用上海交大镜像，把第一条命令的 `--index-url` 换成 `https://mirror.sjtu.edu.cn/pytorch-wheels/cu121`。镜像无法访问或缺少对应版本时，用官方源重试。若安装报 `No space left on device`，先退出并清理本次未装完的虚拟环境，检查上面三个路径所在的文件系统，再重新创建环境。
+
+### 验证 GPU 并试跑
+
+```bash
 python -c 'import torch; print(torch.__version__, torch.version.cuda); print(torch.ones(1, device="cuda"))'
 ```
 
-检查结果应显示 PyTorch `2.5.1+cu121`、CUDA `12.1` 以及位于 `cuda:0` 的张量。以后每次打开新终端，执行 `source /home/ma-user/work/venvs/banking77/bin/activate` 即可使用已有环境。
-
-**下载模型并试跑**。如果本地还没有模型，在仓库根目录下载。随后用一条验证样本检查两种方法。
+预期输出 PyTorch `2.5.1+cu121`、CUDA `12.1` 和位于 `cuda:0` 的张量。模型文件缺失时，在仓库根目录执行下面的下载命令。然后用一条验证集样本检查两种方法。
 
 ```bash
 hf download Qwen/Qwen3-0.6B --local-dir models/Qwen3-0.6B
@@ -52,6 +62,18 @@ python src/run_baselines.py --method both --device cuda --dtype auto \
 ```
 
 V100S 上自动选择 FP16。试跑通过后，使用上方快速开始的命令评估完整测试集。
+
+### 最后一步：保存自己的镜像
+
+1. 两种基线试跑通过后，在当前运行的 ModelArts Notebook 中选择「保存镜像」，填写镜像名称和版本（标签），提交保存。
+2. 在 ModelArts 控制台确认自定义镜像保存成功，再停止或重建 Notebook。
+
+**下次启动**。选择自己保存的镜像，挂载原持久卷，然后在终端激活环境并回到仓库。
+
+```bash
+source /home/ma-user/venvs/banking77/bin/activate
+cd /home/ma-user/work/banking77-structured-decision
+```
 
 ## 项目目录
 
