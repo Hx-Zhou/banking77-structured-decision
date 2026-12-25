@@ -18,7 +18,7 @@ pip install -r requirements.txt
 python src/run_baselines.py --device cuda
 ```
 
-指标和逐条预测按策略保存到 `outputs/baselines/`。验证集试跑命令、全部参数和输出字段见 [基线运行说明](src/README.md)。
+指标和逐条预测按策略保存到 `outputs/baselines/`。试跑命令、参数和输出字段见[基线运行说明](src/README.md)，各指标的含义和计算口径见[评测指标](src/README.md#评测指标)。
 
 ## 项目目录
 
