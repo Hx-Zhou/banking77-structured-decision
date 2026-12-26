@@ -1,6 +1,6 @@
 # BANKING77 结构化决策与后训练
 
-使用 Qwen3-0.6B 对银行客服消息做 77 类意图识别。当前已实现数据划分、文本生成式决策、结构化概率决策及基线评测。SFT 和 Listwise Decision Training 是后续训练任务。
+使用 Qwen3-0.6B 对银行客服消息做 77 类意图识别。仓库提供数据划分、文本生成与结构化概率基线，以及 SFT 和 Listwise 的 LoRA 训练入口。[基础后训练说明](experiments/training/README.md)
 
 ## 快速开始
 
@@ -82,10 +82,10 @@ cd /home/ma-user/work/banking77-structured-decision
 | `docs/` | 选题说明和课程评分标准 |
 | `data/raw/` | 原始 BANKING77 文件 |
 | `data/processed/` | 9,002 条训练样本、1,001 条验证样本、3,080 条官方测试样本 |
-| `models/` | 本地模型权重和分词器 |
+| `models/` | 本地基础模型、配置和分词器 |
 | `src/` | 数据划分、两种推理方法和评测代码 |
-| `configs/` | 预留给训练和实验配置。当前基线使用命令行参数 |
-| `outputs/` | 指标、预测等实验产物 |
+| `experiments/` | LoRA 训练、检查点评测和探索实验 |
+| `outputs/` | 指标、预测、运行配置和 LoRA 检查点 |
 | `reports/` | 实验分析和报告材料 |
 
 验证集从原始训练集按 77 个标签分层抽取约 10%，随机种子为 42。使用验证集调试和选参数，保留官方测试集用于最终评估。[数据划分说明](data/processed/README.md)
