@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
@@ -26,6 +25,8 @@ from src.structured_decision import (
     score_candidates,
 )
 from src.text_generation import run_text_generation
+
+from .checkpoint_state import file_sha256
 
 
 @dataclass(frozen=True)
@@ -50,11 +51,7 @@ def base_weights_sha256(model_dir: Path) -> str | None:
     weights = model_dir / "model.safetensors"
     if not weights.is_file():
         return None
-    digest = hashlib.sha256()
-    with weights.open("rb") as stream:
-        for block in iter(lambda: stream.read(8 * 1024 * 1024), b""):
-            digest.update(block)
-    return digest.hexdigest()
+    return file_sha256(weights)
 
 
 def resolve_training_run(

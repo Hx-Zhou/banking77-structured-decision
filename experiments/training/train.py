@@ -24,6 +24,14 @@ from src.banking77 import load_examples, load_label_names
 from src.run_baselines import DEFAULT_MODEL, ROOT, load_model
 from src.structured_decision import candidate_token_sequences
 
+from .checkpoint_state import (
+    STATE_FILE,
+    archive_incomplete_epoch,
+    file_sha256,
+    lock_run,
+    restore_training_state,
+    save_training_state,
+)
 from .data import TrainingBatch, collate_examples, encode_examples
 from .evaluate_checkpoint import EvaluationSettings, base_weights_sha256, evaluate_model
 from .objectives import ListwiseObjective, SFTObjective
@@ -102,28 +110,60 @@ def train_one_epoch(
 
 
 def _parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--method", choices=["sft", "listwise"], required=True)
-    parser.add_argument("--model", type=Path, default=DEFAULT_MODEL)
-    parser.add_argument("--train-data", type=Path, default=DATA_DIR / "train.parquet")
-    parser.add_argument("--validation-data", type=Path, default=DATA_DIR / "validation.parquet")
-    parser.add_argument("--output-root", type=Path, default=ROOT / "outputs" / "training")
-    parser.add_argument("--epochs", type=int, required=True)
-    parser.add_argument("--batch-size", type=int, default=1)
-    parser.add_argument("--gradient-accumulation", type=int, default=32)
-    parser.add_argument("--learning-rate", type=float, default=2e-4)
-    parser.add_argument("--weight-decay", type=float, default=0.01)
-    parser.add_argument("--max-grad-norm", type=float, default=1.0)
-    parser.add_argument("--max-sequence-length", type=int, default=1024)
-    parser.add_argument("--lora-rank", type=int, default=16)
-    parser.add_argument("--lora-alpha", type=int, default=32)
-    parser.add_argument("--lora-dropout", type=float, default=0.05)
-    parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--device", choices=["auto", "cuda", "cpu"], default="auto")
-    parser.add_argument("--dtype", choices=["auto", "float32", "float16", "bfloat16"], default="auto")
+    parser = argparse.ArgumentParser(description=__doc__, argument_default=argparse.SUPPRESS)
+    parser.add_argument("--resume-from", type=Path, help="Resume the latest completed epoch of a run.")
+    parser.add_argument("--epochs", type=int, help="Total epochs, including any completed epochs.")
+    parser.add_argument("--method", choices=["sft", "listwise"])
+    parser.add_argument("--model", type=Path)
+    parser.add_argument("--train-data", type=Path)
+    parser.add_argument("--validation-data", type=Path)
+    parser.add_argument("--output-root", type=Path)
+    parser.add_argument("--batch-size", type=int)
+    parser.add_argument("--gradient-accumulation", type=int)
+    parser.add_argument("--learning-rate", type=float)
+    parser.add_argument("--weight-decay", type=float)
+    parser.add_argument("--max-grad-norm", type=float)
+    parser.add_argument("--max-sequence-length", type=int)
+    parser.add_argument("--lora-rank", type=int)
+    parser.add_argument("--lora-alpha", type=int)
+    parser.add_argument("--lora-dropout", type=float)
+    parser.add_argument("--seed", type=int)
+    parser.add_argument("--device", choices=["auto", "cuda", "cpu"])
+    parser.add_argument("--dtype", choices=["auto", "float32", "float16", "bfloat16"])
     parser.add_argument("--train-limit", type=int, help="Use the first N samples for a smoke test.")
     parser.add_argument("--validation-limit", type=int, help="Evaluate only the first N validation rows.")
-    args = parser.parse_args()
+    options = vars(parser.parse_args())
+    if "resume_from" in options:
+        if options.keys() - {"resume_from", "epochs"}:
+            parser.error("--resume-from accepts only --epochs as an override.")
+        if options.get("epochs", 1) < 1:
+            parser.error("--epochs must be positive.")
+        return argparse.Namespace(epochs=options.get("epochs"), resume_from=options["resume_from"])
+
+    if not {"method", "epochs"} <= options.keys():
+        parser.error("New runs require --method and --epochs.")
+    defaults = {
+        "resume_from": None,
+        "train_limit": None,
+        "validation_limit": None,
+        "model": DEFAULT_MODEL,
+        "train_data": DATA_DIR / "train.parquet",
+        "validation_data": DATA_DIR / "validation.parquet",
+        "output_root": ROOT / "outputs" / "training",
+        "batch_size": 1,
+        "gradient_accumulation": 32,
+        "learning_rate": 2e-4,
+        "weight_decay": 0.01,
+        "max_grad_norm": 1.0,
+        "max_sequence_length": 1024,
+        "lora_rank": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "seed": 42,
+        "device": "auto",
+        "dtype": "auto",
+    }
+    args = argparse.Namespace(**(defaults | options))
     positive = (
         args.epochs, args.batch_size, args.gradient_accumulation, args.max_sequence_length,
         args.lora_rank, args.lora_alpha, args.learning_rate, args.max_grad_norm,
@@ -144,10 +184,61 @@ def _write_run(path: Path, metadata: dict) -> None:
 
 def main() -> None:
     args = _parse_args()
+    if args.resume_from is not None:
+        run_dir = args.resume_from.resolve()
+        if not (run_dir / "run.json").is_file():
+            raise SystemExit(f"No run.json found in {run_dir}.")
+        with lock_run(run_dir):
+            run = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
+            _resume_training(run_dir, run, args.epochs)
+        return
+
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    run_dir = args.output_root / args.method / f"{stamp}_s{args.seed}"
+    run_dir.mkdir(parents=True, exist_ok=False)
+    with lock_run(run_dir):
+        _train(args, run_dir)
+
+
+def _resume_training(run_dir: Path, run: dict, total_epochs: int | None) -> None:
+    if "data_sha256" not in run:
+        raise SystemExit("This run predates resumable checkpoints. Its adapters can still be evaluated.")
+
+    saved = run["training"]
+    total_epochs = saved["epochs"] if total_epochs is None else total_epochs
+    completed = len(run["epochs"])
+    if total_epochs <= completed:
+        raise SystemExit(
+            f"Run already completed {completed} epochs. Specify a larger total with --epochs."
+        )
+    args = argparse.Namespace(**{**saved, "epochs": total_epochs})
+    for key in ("model", "train_data", "validation_data", "output_root"):
+        setattr(args, key, Path(getattr(args, key)))
+    # Resolve auto settings to the device type and precision used by the original run.
+    args.device = run["evaluation"]["device"]
+    args.dtype = run["evaluation"]["dtype"]
+    if completed and not (run_dir / run["epochs"][-1]["checkpoint"] / STATE_FILE).is_file():
+        raise SystemExit("The latest completed epoch is missing training_state.pt.")
+    _train(args, run_dir, run)
+
+
+def _train(args: argparse.Namespace, run_dir: Path, run: dict | None = None) -> None:
     try:
-        from peft import LoraConfig, TaskType, get_peft_model
+        from peft import LoraConfig, PeftModel, TaskType, get_peft_model
     except ImportError as error:
         raise SystemExit("Install the dependencies in experiments/training/requirements.txt.") from error
+
+    completed = len(run["epochs"]) if run is not None else 0
+    latest = run_dir / run["epochs"][-1]["checkpoint"] if completed else None
+    base_digest = base_weights_sha256(args.model)
+    data_digests = {
+        "train": file_sha256(args.train_data),
+        "validation": file_sha256(args.validation_data),
+    }
+    if run is not None and (
+        base_digest != run["base_weights_sha256"] or data_digests != run["data_sha256"]
+    ):
+        raise SystemExit("The base weights or data files differ from the original run.")
 
     random.seed(args.seed)
     torch.manual_seed(args.seed)
@@ -155,15 +246,18 @@ def main() -> None:
     if args.max_sequence_length > base.config.max_position_embeddings:
         raise SystemExit("--max-sequence-length exceeds the model context length.")
     dtype = base.dtype
-    lora = LoraConfig(
-        task_type=TaskType.CAUSAL_LM,
-        r=args.lora_rank,
-        lora_alpha=args.lora_alpha,
-        lora_dropout=args.lora_dropout,
-        target_modules=list(LORA_TARGET_MODULES),
-        bias="none",
-    )
-    model = get_peft_model(base, lora)
+    if latest is None:
+        lora = LoraConfig(
+            task_type=TaskType.CAUSAL_LM,
+            r=args.lora_rank,
+            lora_alpha=args.lora_alpha,
+            lora_dropout=args.lora_dropout,
+            target_modules=list(LORA_TARGET_MODULES),
+            bias="none",
+        )
+        model = get_peft_model(base, lora)
+    else:
+        model = PeftModel.from_pretrained(base, latest, is_trainable=True)
     trainable = [parameter for parameter in model.parameters() if parameter.requires_grad]
     optimizer = torch.optim.AdamW(
         trainable, lr=args.learning_rate, weight_decay=args.weight_decay
@@ -183,53 +277,64 @@ def main() -> None:
     )
     if not examples or not val_texts:
         raise SystemExit("Training and validation data must each contain at least one row.")
+    loader_generator = torch.Generator().manual_seed(args.seed)
     loader = DataLoader(
         examples,
         batch_size=args.batch_size,
         shuffle=True,
         drop_last=False,
-        generator=torch.Generator().manual_seed(args.seed),
+        generator=loader_generator,
         collate_fn=partial(collate_examples, pad_token_id=tokenizer.pad_token_id),
     )
     objective = SFTObjective() if args.method == "sft" else ListwiseObjective(candidates, device)
     settings = EvaluationSettings(device=device.type, dtype=str(dtype).removeprefix("torch."))
 
-    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    run_id = f"{stamp}_s{args.seed}"
-    run_dir = args.output_root / args.method / run_id
-    run_dir.mkdir(parents=True, exist_ok=False)
     print(f"Run directory: {run_dir}", flush=True)
     commit = subprocess.run(
         ["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True
     )
-    run = {
-        "method": args.method,
-        "code_commit": commit.stdout.strip() or None,
-        "command": shlex.join([
-            sys.executable, "-m", "experiments.training.train", *sys.argv[1:]
-        ]),
-        "base_model": str(args.model.resolve()),
-        "base_weights_sha256": base_weights_sha256(args.model),
-        "training": {
-            key: str(value.resolve()) if isinstance(value, Path) else value
-            for key, value in vars(args).items()
-        },
-        "lora": {
-            "r": args.lora_rank, "alpha": args.lora_alpha, "dropout": args.lora_dropout,
-            "target_modules": list(LORA_TARGET_MODULES),
-            "trainable_parameters": sum(parameter.numel() for parameter in trainable),
-        },
-        "train_samples_per_epoch": len(examples),
-        "validation_samples": len(val_texts),
-        "effective_batch_size": args.batch_size * args.gradient_accumulation,
-        "evaluation": asdict(settings),
-        "best_checkpoint": None,
-        "epochs": [],
-    }
+    command = shlex.join([sys.executable, "-m", "experiments.training.train", *sys.argv[1:]])
+    if run is None:
+        run = {
+            "method": args.method,
+            "code_commit": commit.stdout.strip() or None,
+            "command": command,
+            "base_model": str(args.model.resolve()),
+            "base_weights_sha256": base_digest,
+            "data_sha256": data_digests,
+            "training": {
+                key: str(value.resolve()) if isinstance(value, Path) else value
+                for key, value in vars(args).items()
+                if key != "resume_from"
+            },
+            "lora": {
+                "r": args.lora_rank, "alpha": args.lora_alpha, "dropout": args.lora_dropout,
+                "target_modules": list(LORA_TARGET_MODULES),
+                "trainable_parameters": sum(parameter.numel() for parameter in trainable),
+            },
+            "train_samples_per_epoch": len(examples),
+            "validation_samples": len(val_texts),
+            "effective_batch_size": args.batch_size * args.gradient_accumulation,
+            "evaluation": asdict(settings),
+            "best_checkpoint": None,
+            "epochs": [],
+        }
+    else:
+        if latest is not None:
+            restore_training_state(
+                latest / STATE_FILE, completed, optimizer, scaler, loader_generator, device
+            )
+        archive_incomplete_epoch(run_dir, completed + 1)
+        run["training"]["epochs"] = args.epochs
+        run.setdefault("resumes", []).append({
+            "after_epoch": completed, "total_epochs": args.epochs, "command": command,
+            "code_commit": commit.stdout.strip() or None,
+        })
+        print(f"Resuming at epoch {completed + 1} of {args.epochs}.", flush=True)
     run_path = run_dir / "run.json"
     _write_run(run_path, run)
-    best_accuracy = -1.0
-    for epoch in range(1, args.epochs + 1):
+    best_accuracy = max((row["validation"]["accuracy"] for row in run["epochs"]), default=-1.0)
+    for epoch in range(completed + 1, args.epochs + 1):
         with (run_dir / "train.log").open("a", encoding="utf-8") as log:
             def report(record: dict) -> None:
                 line = json.dumps({"epoch": epoch, **record}, ensure_ascii=False)
@@ -258,6 +363,9 @@ def main() -> None:
                 model, tokenizer, device, val_texts, labels, val_labels,
                 settings=settings, method="structured", output_dir=val_dir,
             )["structured_probability"].metrics
+            save_training_state(
+                run_dir / checkpoint, epoch, optimizer, scaler, loader_generator, device
+            )
             accuracy = validation["accuracy"]
             if accuracy > best_accuracy:
                 best_accuracy = accuracy
