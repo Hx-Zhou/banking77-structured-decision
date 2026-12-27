@@ -13,7 +13,7 @@ python -m pip check
 
 | 文件 | 输入 | 职责与输出 |
 | --- | --- | --- |
-| [train.py](train.py) | 本地基础模型、训练和验证 Parquet、训练参数 | 初始化 LoRA、AdamW 和梯度累积，调用数据与损失模块。每轮保存适配器并评估验证集，写出 `run.json`、`train.log`、检查点和验证结果。 |
+| [train.py](train.py) | 本地基础模型、训练和验证 Parquet、训练参数 | 初始化 LoRA、AdamW 和梯度累积，调用数据与损失模块。每次 optimizer update 实时更新终端进度条。每轮保存适配器并评估验证集，写出 `run.json`、`train.log`、检查点和验证结果。 |
 | [data.py](data.py) | 分词器、客服文本、按当前选项顺序排列的标签表、真实标签 ID、候选后缀 token | `encode_examples()` 将基线提示词与正确后缀编码成 `TrainingExample`。`collate_examples()` 右侧补齐，返回含输入、掩码、标签 ID、目标 token 和对应 logits 位置的 `TrainingBatch`。 |
 | [objectives.py](objectives.py) | 模型、`TrainingBatch`、设备。Listwise 初始化时还接收候选后缀 token | `SFTObjective` 计算答案 token 在全词表上的交叉熵。`ListwiseObjective` 构建候选前缀树，计算正确路径上局部归一化的负对数概率。两者分别返回损失总和，并提供归一化分母。 |
 | [checkpoint_state.py](checkpoint_state.py) | 当轮进度、优化器、GradScaler 和随机状态 | 在适配器目录保存 `training_state.pt`，续训时恢复这些状态。同一运行目录只允许一个训练进程写入。 |
@@ -26,7 +26,7 @@ python -m pip check
 
 ### 小样本试跑
 
-先用 18 条训练样本和 4 条验证样本检查两种方法的端到端流程。以下配置每种方法尝试 5 次更新，最后一次使用剩下的 2 条样本。
+先用 18 条训练样本和 4 条验证样本检查两种方法的端到端流程。以下配置每种方法尝试 5 次更新，最后一次使用剩下的 2 条样本。终端进度条逐次显示 optimizer update、当前累计 loss、已处理样本数和跳过更新数。
 
 ```bash
 python -m experiments.training.train --method sft --device cuda \
@@ -86,7 +86,7 @@ python -m experiments.training.train --method listwise --device cuda --epochs 2
 | 产物 | 内容 |
 | --- | --- |
 | `run.json` | 基础模型与数据校验记录、命令、训练和评测配置、完整轮次记录及 `best_checkpoint`。验证集结构化 Accuracy 最高的轮次入选，并列时选较早的一轮。 |
-| `train.log` | `train_seconds` 是单轮训练耗时，单位为秒。CUDA 上 `train_peak_allocated_bytes` 是 PyTorch 张量峰值显存，单位为字节。`update_attempts`、`optimizer_updates` 和 `skipped_updates` 分别记录更新尝试、实际更新和跳过的次数。 |
+| `train.log` | 每 25 次更新和 epoch 结束写一条进度记录。`train_seconds` 是单轮训练耗时，单位为秒。CUDA 上 `train_peak_allocated_bytes` 是 PyTorch 张量峰值显存，单位为字节。`update_attempts`、`optimizer_updates` 和 `skipped_updates` 分别记录更新尝试、实际更新和跳过的次数。 |
 | `checkpoints/epoch-NNN/` | `adapter_model.safetensors` 和 `adapter_config.json` 用于评测，`training_state.pt` 用于恢复训练。 |
 | `eval/validation/epoch-NNN/structured_probability/` | `metrics.json` 保存该轮验证集的 Accuracy、Macro-F1、ECE 和平均推理延迟。`predictions.jsonl` 保存每条样本的真实标签、预测标签和 77 类概率。 |
 

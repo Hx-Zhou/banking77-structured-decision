@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import random
 import shlex
 import subprocess
@@ -18,6 +19,7 @@ from pathlib import Path
 from typing import Protocol
 
 import torch
+from tqdm.auto import tqdm
 from torch.utils.data import DataLoader
 
 from src.banking77 import load_examples, load_label_names
@@ -61,6 +63,7 @@ def train_one_epoch(
     gradient_accumulation: int,
     max_grad_norm: float,
     report: Callable[[dict], None],
+    progress_desc: str = "Training",
 ) -> dict:
     """Update adapters once per accumulation group, including the final partial group."""
     if gradient_accumulation < 1:
@@ -70,32 +73,40 @@ def train_one_epoch(
     batches = iter(loader)
     updates, skipped, sample_count, total_units = 0, 0, 0, 0
     loss_total = torch.zeros((), device=device)
-    while group := list(islice(batches, gradient_accumulation)):
-        units = sum(objective.normalizer(batch) for batch in group)
-        optimizer.zero_grad(set_to_none=True)
-        for batch in group:
-            with torch.autocast(
-                device_type=device.type,
-                dtype=amp_dtype,
-                enabled=device.type == "cuda" and amp_dtype in (torch.float16, torch.bfloat16),
-            ):
-                loss = objective(model, batch, device)
-            scaler.scale(loss / units).backward()
-            loss_total += loss.detach()
-            sample_count += batch.label_ids.numel()
+    total_updates = math.ceil(len(loader) / gradient_accumulation)
+    with tqdm(total=total_updates, desc=progress_desc, unit="update", dynamic_ncols=True) as progress:
+        while group := list(islice(batches, gradient_accumulation)):
+            units = sum(objective.normalizer(batch) for batch in group)
+            optimizer.zero_grad(set_to_none=True)
+            for batch in group:
+                with torch.autocast(
+                    device_type=device.type,
+                    dtype=amp_dtype,
+                    enabled=device.type == "cuda" and amp_dtype in (torch.float16, torch.bfloat16),
+                ):
+                    loss = objective(model, batch, device)
+                scaler.scale(loss / units).backward()
+                loss_total += loss.detach()
+                sample_count += batch.label_ids.numel()
 
-        scaler.unscale_(optimizer)
-        torch.nn.utils.clip_grad_norm_(
-            trainable, max_grad_norm, error_if_nonfinite=not scaler.is_enabled()
-        )
-        old_scale = scaler.get_scale()
-        scaler.step(optimizer)
-        scaler.update()
-        skipped += int(scaler.get_scale() < old_scale)
-        updates += 1
-        total_units += units
-        if updates % 25 == 0:
-            report({"updates_in_epoch": updates, "samples_in_epoch": sample_count})
+            scaler.unscale_(optimizer)
+            torch.nn.utils.clip_grad_norm_(
+                trainable, max_grad_norm, error_if_nonfinite=not scaler.is_enabled()
+            )
+            old_scale = scaler.get_scale()
+            scaler.step(optimizer)
+            scaler.update()
+            skipped += int(scaler.get_scale() < old_scale)
+            updates += 1
+            total_units += units
+            progress.update(1)
+            progress.set_postfix(
+                loss=f"{loss_total.item() / total_units:.4f}",
+                samples=sample_count,
+                skipped=skipped,
+            )
+            if updates % 25 == 0:
+                report({"updates_in_epoch": updates, "samples_in_epoch": sample_count})
 
     optimizer.zero_grad(set_to_none=True)
     if not updates or skipped == updates:
@@ -348,7 +359,7 @@ def _train(args: argparse.Namespace, run_dir: Path, run: dict | None = None) -> 
             stats = train_one_epoch(
                 model, loader, objective, optimizer, scaler, device=device, amp_dtype=dtype,
                 gradient_accumulation=args.gradient_accumulation, max_grad_norm=args.max_grad_norm,
-                report=report,
+                report=report, progress_desc=f"Epoch {epoch}/{args.epochs}",
             )
             stats["train_seconds"] = time.perf_counter() - start
             if device.type == "cuda":
