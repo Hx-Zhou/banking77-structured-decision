@@ -1,0 +1,52 @@
+{"epoch": 1, "updates_in_epoch": 25, "samples_in_epoch": 800}
+{"epoch": 1, "updates_in_epoch": 50, "samples_in_epoch": 1600}
+{"epoch": 1, "updates_in_epoch": 75, "samples_in_epoch": 2400}
+{"epoch": 1, "updates_in_epoch": 100, "samples_in_epoch": 3200}
+{"epoch": 1, "updates_in_epoch": 125, "samples_in_epoch": 4000}
+{"epoch": 1, "updates_in_epoch": 150, "samples_in_epoch": 4800}
+{"epoch": 1, "updates_in_epoch": 175, "samples_in_epoch": 5600}
+{"epoch": 1, "updates_in_epoch": 200, "samples_in_epoch": 6400}
+{"epoch": 1, "updates_in_epoch": 225, "samples_in_epoch": 7200}
+{"epoch": 1, "updates_in_epoch": 250, "samples_in_epoch": 8000}
+{"epoch": 1, "updates_in_epoch": 275, "samples_in_epoch": 8800}
+{"epoch": 1, "loss": 0.35339067061646884, "samples": 9002, "update_attempts": 282, "optimizer_updates": 282, "skipped_updates": 0, "train_seconds": 848.9382109488361, "train_peak_allocated_bytes": 13129613824}
+{"epoch": 1, "validation": {"accuracy": 0.8531468531468531, "macro_f1": 0.8493885286542807, "mean_latency_seconds": 0.7722185625537455, "ece": 0.030617429340499432}, "best_checkpoint": "checkpoints/epoch-001"}
+{"epoch": 2, "updates_in_epoch": 25, "samples_in_epoch": 800}
+{"epoch": 2, "updates_in_epoch": 50, "samples_in_epoch": 1600}
+{"epoch": 2, "updates_in_epoch": 75, "samples_in_epoch": 2400}
+{"epoch": 2, "updates_in_epoch": 100, "samples_in_epoch": 3200}
+{"epoch": 2, "updates_in_epoch": 125, "samples_in_epoch": 4000}
+{"epoch": 2, "updates_in_epoch": 150, "samples_in_epoch": 4800}
+{"epoch": 2, "updates_in_epoch": 175, "samples_in_epoch": 5600}
+{"epoch": 2, "updates_in_epoch": 200, "samples_in_epoch": 6400}
+{"epoch": 2, "updates_in_epoch": 225, "samples_in_epoch": 7200}
+{"epoch": 2, "updates_in_epoch": 250, "samples_in_epoch": 8000}
+{"epoch": 2, "updates_in_epoch": 275, "samples_in_epoch": 8800}
+{"epoch": 2, "loss": 0.14190032582544662, "samples": 9002, "update_attempts": 282, "optimizer_updates": 282, "skipped_updates": 0, "train_seconds": 846.6423242748715, "train_peak_allocated_bytes": 13078806528}
+{"epoch": 2, "validation": {"accuracy": 0.8951048951048951, "macro_f1": 0.8965093628257584, "mean_latency_seconds": 0.7645088198695231, "ece": 0.042555132631103706}, "best_checkpoint": "checkpoints/epoch-002"}
+{"epoch": 3, "updates_in_epoch": 25, "samples_in_epoch": 800}
+{"epoch": 3, "updates_in_epoch": 50, "samples_in_epoch": 1600}
+{"epoch": 3, "updates_in_epoch": 75, "samples_in_epoch": 2400}
+{"epoch": 3, "updates_in_epoch": 100, "samples_in_epoch": 3200}
+{"epoch": 3, "updates_in_epoch": 125, "samples_in_epoch": 4000}
+{"epoch": 3, "updates_in_epoch": 150, "samples_in_epoch": 4800}
+{"epoch": 3, "updates_in_epoch": 175, "samples_in_epoch": 5600}
+{"epoch": 3, "updates_in_epoch": 200, "samples_in_epoch": 6400}
+{"epoch": 3, "updates_in_epoch": 225, "samples_in_epoch": 7200}
+{"epoch": 3, "updates_in_epoch": 250, "samples_in_epoch": 8000}
+{"epoch": 3, "updates_in_epoch": 275, "samples_in_epoch": 8800}
+{"epoch": 3, "loss": 0.09048672319080855, "samples": 9002, "update_attempts": 282, "optimizer_updates": 282, "skipped_updates": 0, "train_seconds": 848.3581187999807, "train_peak_allocated_bytes": 9462917120}
+{"epoch": 3, "validation": {"accuracy": 0.8831168831168831, "macro_f1": 0.882826643832987, "mean_latency_seconds": 0.7675206595761971, "ece": 0.05060511848101111}, "best_checkpoint": "checkpoints/epoch-002"}
+{"epoch": 4, "updates_in_epoch": 25, "samples_in_epoch": 800}
+{"epoch": 4, "updates_in_epoch": 50, "samples_in_epoch": 1600}
+{"epoch": 4, "updates_in_epoch": 75, "samples_in_epoch": 2400}
+{"epoch": 4, "updates_in_epoch": 100, "samples_in_epoch": 3200}
+{"epoch": 4, "updates_in_epoch": 125, "samples_in_epoch": 4000}
+{"epoch": 4, "updates_in_epoch": 150, "samples_in_epoch": 4800}
+{"epoch": 4, "updates_in_epoch": 175, "samples_in_epoch": 5600}
+{"epoch": 4, "updates_in_epoch": 200, "samples_in_epoch": 6400}
+{"epoch": 4, "updates_in_epoch": 225, "samples_in_epoch": 7200}
+{"epoch": 4, "updates_in_epoch": 250, "samples_in_epoch": 8000}
+{"epoch": 4, "updates_in_epoch": 275, "samples_in_epoch": 8800}
+{"epoch": 4, "loss": 0.0611513970572242, "samples": 9002, "update_attempts": 282, "optimizer_updates": 282, "skipped_updates": 0, "train_seconds": 845.3141723987646, "train_peak_allocated_bytes": 13020217856}
+{"epoch": 4, "validation": {"accuracy": 0.8921078921078921, "macro_f1": 0.8894318772167369, "mean_latency_seconds": 0.753905278427264, "ece": 0.06370633907057821}, "best_checkpoint": "checkpoints/epoch-002"}

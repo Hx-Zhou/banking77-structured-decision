@@ -1,0 +1,136 @@
+{
+  "method": "sft",
+  "code_commit": "ac1b98e76716fa959d67c18549cf5f488b55ecaa",
+  "command": "/home/ma-user/venvs/banking77/bin/python -m experiments.training.train --method sft --epochs 2 --device cuda --batch-size 4 --gradient-accumulation 8 --seed 42",
+  "base_model": "/home/ma-user/work/banking77-structured-decision/models/Qwen3-0.6B",
+  "base_weights_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "data_sha256": {
+    "train": "14f302636c48df4d743a4979c9e7bbbf622e03fcdeb30a7d58cb65816c297a86",
+    "validation": "197b054c82e3a96bed45fd9883049a403c44a91adc5fc4654a70efeec0b9bef8"
+  },
+  "training": {
+    "train_limit": null,
+    "validation_limit": null,
+    "model": "/home/ma-user/work/banking77-structured-decision/models/Qwen3-0.6B",
+    "train_data": "/home/ma-user/work/banking77-structured-decision/data/processed/train.parquet",
+    "validation_data": "/home/ma-user/work/banking77-structured-decision/data/processed/validation.parquet",
+    "output_root": "/home/ma-user/work/banking77-structured-decision/outputs/training",
+    "batch_size": 4,
+    "gradient_accumulation": 8,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "max_sequence_length": 1024,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "seed": 42,
+    "device": "cuda",
+    "dtype": "auto",
+    "method": "sft",
+    "epochs": 4
+  },
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "trainable_parameters": 10092544
+  },
+  "train_samples_per_epoch": 9002,
+  "validation_samples": 1001,
+  "effective_batch_size": 32,
+  "evaluation": {
+    "device": "cuda",
+    "dtype": "float16",
+    "max_new_tokens": 32,
+    "candidate_batch_size": 8
+  },
+  "best_checkpoint": "checkpoints/epoch-002",
+  "epochs": [
+    {
+      "epoch": 1,
+      "checkpoint": "checkpoints/epoch-001",
+      "loss": 0.35339067061646884,
+      "samples": 9002,
+      "update_attempts": 282,
+      "optimizer_updates": 282,
+      "skipped_updates": 0,
+      "train_seconds": 848.9382109488361,
+      "train_peak_allocated_bytes": 13129613824,
+      "validation": {
+        "accuracy": 0.8531468531468531,
+        "macro_f1": 0.8493885286542807,
+        "mean_latency_seconds": 0.7722185625537455,
+        "ece": 0.030617429340499432
+      }
+    },
+    {
+      "epoch": 2,
+      "checkpoint": "checkpoints/epoch-002",
+      "loss": 0.14190032582544662,
+      "samples": 9002,
+      "update_attempts": 282,
+      "optimizer_updates": 282,
+      "skipped_updates": 0,
+      "train_seconds": 846.6423242748715,
+      "train_peak_allocated_bytes": 13078806528,
+      "validation": {
+        "accuracy": 0.8951048951048951,
+        "macro_f1": 0.8965093628257584,
+        "mean_latency_seconds": 0.7645088198695231,
+        "ece": 0.042555132631103706
+      }
+    },
+    {
+      "epoch": 3,
+      "checkpoint": "checkpoints/epoch-003",
+      "loss": 0.09048672319080855,
+      "samples": 9002,
+      "update_attempts": 282,
+      "optimizer_updates": 282,
+      "skipped_updates": 0,
+      "train_seconds": 848.3581187999807,
+      "train_peak_allocated_bytes": 9462917120,
+      "validation": {
+        "accuracy": 0.8831168831168831,
+        "macro_f1": 0.882826643832987,
+        "mean_latency_seconds": 0.7675206595761971,
+        "ece": 0.05060511848101111
+      }
+    },
+    {
+      "epoch": 4,
+      "checkpoint": "checkpoints/epoch-004",
+      "loss": 0.0611513970572242,
+      "samples": 9002,
+      "update_attempts": 282,
+      "optimizer_updates": 282,
+      "skipped_updates": 0,
+      "train_seconds": 845.3141723987646,
+      "train_peak_allocated_bytes": 13020217856,
+      "validation": {
+        "accuracy": 0.8921078921078921,
+        "macro_f1": 0.8894318772167369,
+        "mean_latency_seconds": 0.753905278427264,
+        "ece": 0.06370633907057821
+      }
+    }
+  ],
+  "resumes": [
+    {
+      "after_epoch": 2,
+      "total_epochs": 4,
+      "command": "/home/ma-user/venvs/banking77/bin/python -m experiments.training.train --resume-from outputs/training/sft/20261227-164924_s42 --epochs 4",
+      "code_commit": "ac1b98e76716fa959d67c18549cf5f488b55ecaa"
+    }
+  ]
+}
