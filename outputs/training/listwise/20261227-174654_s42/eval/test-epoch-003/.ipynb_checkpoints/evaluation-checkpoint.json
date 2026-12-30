@@ -1,0 +1,13 @@
+{
+  "device": "cuda",
+  "dtype": "float16",
+  "max_new_tokens": 32,
+  "candidate_batch_size": 8,
+  "resolved_device": "cuda",
+  "resolved_dtype": "torch.float16",
+  "base_model": "/home/ma-user/work/banking77-structured-decision/models/Qwen3-0.6B",
+  "adapter": "/home/ma-user/work/banking77-structured-decision/outputs/training/listwise/20261227-174654_s42/checkpoints/epoch-003",
+  "data": "/home/ma-user/work/banking77-structured-decision/data/processed/test.parquet",
+  "method": "both",
+  "limit": null
+}
