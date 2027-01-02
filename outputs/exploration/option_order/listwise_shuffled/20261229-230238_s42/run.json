@@ -1,0 +1,141 @@
+{
+  "experiment": "option_order_training",
+  "method": "listwise_shuffled",
+  "code_commit": "2a616290e4b033dc3f6a9e0104b9f1b873c3ed79",
+  "implementation_sha256": "0fa3a36377b6062315e8b0397182557bfd84a3378121aca1bc5f4f14dd8b4dab",
+  "command": "/home/ma-user/venvs/banking77/bin/python -m experiments.exploration.option_order.train_shuffled --device cuda --dtype auto --epochs 4 --batch-size 4 --gradient-accumulation 8 --seed 42",
+  "base_model": "/home/ma-user/work/banking77-structured-decision/models/Qwen3-0.6B",
+  "base_weights_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "data_sha256": {
+    "train": "14f302636c48df4d743a4979c9e7bbbf622e03fcdeb30a7d58cb65816c297a86",
+    "validation": "197b054c82e3a96bed45fd9883049a403c44a91adc5fc4654a70efeec0b9bef8"
+  },
+  "training": {
+    "model": "/home/ma-user/work/banking77-structured-decision/models/Qwen3-0.6B",
+    "train_data": "/home/ma-user/work/banking77-structured-decision/data/processed/train.parquet",
+    "validation_data": "/home/ma-user/work/banking77-structured-decision/data/processed/validation.parquet",
+    "output_root": "/home/ma-user/work/banking77-structured-decision/outputs/exploration/option_order/listwise_shuffled",
+    "epochs": 4,
+    "batch_size": 4,
+    "gradient_accumulation": 8,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "max_sequence_length": 1024,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "seed": 42,
+    "device": "cuda",
+    "dtype": "auto",
+    "train_limit": null,
+    "validation_limit": null
+  },
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "trainable_parameters": 10092544
+  },
+  "option_reordering": {
+    "enabled": true,
+    "scope": "per_sample_per_epoch",
+    "seed": 42,
+    "derivation": "BLAKE2b-64('training:<seed>:<epoch>:<row>')",
+    "option_count": 77,
+    "answer_synchronized": true
+  },
+  "train_samples_per_epoch": 9002,
+  "validation_samples": 1001,
+  "effective_batch_size": 32,
+  "evaluation": {
+    "device": "cuda",
+    "dtype": "float16",
+    "max_new_tokens": 32,
+    "candidate_batch_size": 8
+  },
+  "best_checkpoint": "checkpoints/epoch-003",
+  "epochs": [
+    {
+      "epoch": 1,
+      "checkpoint": "checkpoints/epoch-001",
+      "loss": 1.143279249576483,
+      "samples": 9002,
+      "update_attempts": 282,
+      "optimizer_updates": 280,
+      "skipped_updates": 2,
+      "train_seconds": 866.615390910767,
+      "option_orders_sha256": "bebd3931ddb06d1b2e8259f7af162a313fa9ee037533ed538fa9e1fbeeb53fc6",
+      "train_peak_allocated_bytes": 9465771008,
+      "validation": {
+        "accuracy": 0.8621378621378621,
+        "macro_f1": 0.8623693071732117,
+        "mean_latency_seconds": 0.7659153733137329,
+        "ece": 0.05855422127453212
+      }
+    },
+    {
+      "epoch": 2,
+      "checkpoint": "checkpoints/epoch-002",
+      "loss": 0.4526443396693096,
+      "samples": 9002,
+      "update_attempts": 282,
+      "optimizer_updates": 282,
+      "skipped_updates": 0,
+      "train_seconds": 863.9913764079101,
+      "option_orders_sha256": "b56d2fa0e2ff844c1908d13d9c334b4cdc4f860662c040d95dfbed76ecacdfe4",
+      "train_peak_allocated_bytes": 13105332224,
+      "validation": {
+        "accuracy": 0.8801198801198801,
+        "macro_f1": 0.8780898939137992,
+        "mean_latency_seconds": 0.7536043636970684,
+        "ece": 0.07354432105179017
+      }
+    },
+    {
+      "epoch": 3,
+      "checkpoint": "checkpoints/epoch-003",
+      "loss": 0.30285888617633583,
+      "samples": 9002,
+      "update_attempts": 282,
+      "optimizer_updates": 282,
+      "skipped_updates": 0,
+      "train_seconds": 860.9043903509155,
+      "option_orders_sha256": "00e1fbef5e859a27f54e58b22d75b7482f967cb50c33f0c534f1e3b3aa48b916",
+      "train_peak_allocated_bytes": 13062514688,
+      "validation": {
+        "accuracy": 0.8951048951048951,
+        "macro_f1": 0.8934787347809284,
+        "mean_latency_seconds": 0.7318539068053526,
+        "ece": 0.03273573113379663
+      }
+    },
+    {
+      "epoch": 4,
+      "checkpoint": "checkpoints/epoch-004",
+      "loss": 0.2164494315933265,
+      "samples": 9002,
+      "update_attempts": 282,
+      "optimizer_updates": 281,
+      "skipped_updates": 1,
+      "train_seconds": 859.8870296371169,
+      "option_orders_sha256": "64c5e436c18f573ef40c97d6ed3ab60bb41050dc7b636b32029f79eee28a4040",
+      "train_peak_allocated_bytes": 13110914048,
+      "validation": {
+        "accuracy": 0.8921078921078921,
+        "macro_f1": 0.8918021557785851,
+        "mean_latency_seconds": 0.7302798868545873,
+        "ece": 0.055545325561958736
+      }
+    }
+  ]
+}
