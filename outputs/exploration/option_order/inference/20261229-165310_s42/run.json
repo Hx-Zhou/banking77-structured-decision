@@ -1,0 +1,40 @@
+{
+  "experiment": "option_order_inference",
+  "status": "complete",
+  "code_commit": "2a616290e4b033dc3f6a9e0104b9f1b873c3ed79",
+  "implementation_sha256": "0fa3a36377b6062315e8b0397182557bfd84a3378121aca1bc5f4f14dd8b4dab",
+  "command": "/home/ma-user/venvs/banking77/bin/python -m experiments.exploration.option_order.evaluate_order --method both --device cuda --dtype auto --data data/processed/test.parquet --permutation-count 1 --permutation-seed 42",
+  "target": {
+    "kind": "base",
+    "base_model": "/home/ma-user/work/banking77-structured-decision/models/Qwen3-0.6B",
+    "base_weights_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+    "adapter": null,
+    "source_run": null
+  },
+  "data": {
+    "path": "/home/ma-user/work/banking77-structured-decision/data/processed/test.parquet",
+    "sha256": "0effbe8c4dab7fa557c5a8e93a23238cab65f6b9b6ccb50b313d271e447d1389",
+    "split": "test",
+    "sample_count": 3080,
+    "limit": null
+  },
+  "evaluation": {
+    "device": "cuda",
+    "dtype": "auto",
+    "max_new_tokens": 32,
+    "candidate_batch_size": 8,
+    "resolved_device": "cuda",
+    "resolved_dtype": "torch.float16",
+    "method": "both"
+  },
+  "hardware": {
+    "device_name": "Tesla V100S-PCIE-32GB",
+    "cuda_version": "12.1"
+  },
+  "permutations": {
+    "path": "analysis/permutations.json",
+    "sha256": "ba4b0617c33c063cdcc8e58bf952eebabf9f6e742e6e8a5df3b1ae1cff15ccac",
+    "seed": 42,
+    "count": 1
+  }
+}
