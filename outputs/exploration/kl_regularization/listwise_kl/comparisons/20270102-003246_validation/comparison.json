@@ -1,0 +1,32 @@
+{
+  "command": [
+    "/home/ma-user/work/banking77-kl/experiments/exploration/kl_regularization/evaluate_kl.py",
+    "--mode",
+    "validation"
+  ],
+  "mode": "validation",
+  "split": "validation",
+  "n": 1001,
+  "data_sha256": "197b054c82e3a96bed45fd9883049a403c44a91adc5fc4654a70efeec0b9bef8",
+  "gpu": "Tesla V100S-PCIE-32GB",
+  "settings": {
+    "device": "cuda",
+    "dtype": "float16",
+    "max_new_tokens": 32,
+    "candidate_batch_size": 8
+  },
+  "weight": 0.1,
+  "runs": [
+    "/home/ma-user/work/banking77-kl/outputs/training/listwise/20261227-174654_s42",
+    "/home/ma-user/work/banking77-kl/outputs/exploration/kl_regularization/listwise_kl/20270101-215926_s42"
+  ],
+  "epochs_completed": [
+    4,
+    4
+  ],
+  "adapters": [
+    "/home/ma-user/work/banking77-kl/outputs/training/listwise/20261227-174654_s42/checkpoints/epoch-003",
+    "/home/ma-user/work/banking77-kl/outputs/exploration/kl_regularization/listwise_kl/20270101-215926_s42/checkpoints/epoch-003"
+  ],
+  "base_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+}

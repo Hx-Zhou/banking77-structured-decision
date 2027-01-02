@@ -1,0 +1,129 @@
+{
+  "method": "listwise_kl",
+  "code_commit": null,
+  "command": "/home/ma-user/venvs/banking77/bin/python -m experiments.exploration.kl_regularization.train --method listwise_kl --device cuda --batch-size 4 --gradient-accumulation 8 --seed 42 --kl-weight 0.1 --epochs 4",
+  "base_model": "/home/ma-user/work/banking77-kl/models/Qwen3-0.6B",
+  "base_weights_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "data_sha256": {
+    "train": "14f302636c48df4d743a4979c9e7bbbf622e03fcdeb30a7d58cb65816c297a86",
+    "validation": "197b054c82e3a96bed45fd9883049a403c44a91adc5fc4654a70efeec0b9bef8"
+  },
+  "training": {
+    "kl_weight": 0.1,
+    "train_limit": null,
+    "validation_limit": null,
+    "model": "/home/ma-user/work/banking77-kl/models/Qwen3-0.6B",
+    "train_data": "/home/ma-user/work/banking77-kl/data/processed/train.parquet",
+    "validation_data": "/home/ma-user/work/banking77-kl/data/processed/validation.parquet",
+    "output_root": "/home/ma-user/work/banking77-kl/outputs/exploration/kl_regularization",
+    "batch_size": 4,
+    "gradient_accumulation": 8,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "max_sequence_length": 1024,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "seed": 42,
+    "device": "cuda",
+    "dtype": "auto",
+    "method": "listwise_kl",
+    "epochs": 4
+  },
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "trainable_parameters": 10092544
+  },
+  "train_samples_per_epoch": 9002,
+  "validation_samples": 1001,
+  "effective_batch_size": 32,
+  "evaluation": {
+    "device": "cuda",
+    "dtype": "float16",
+    "max_new_tokens": 32,
+    "candidate_batch_size": 8
+  },
+  "best_checkpoint": "checkpoints/epoch-003",
+  "epochs": [
+    {
+      "epoch": 1,
+      "checkpoint": "checkpoints/epoch-001",
+      "loss": 1.3375951177516108,
+      "samples": 9002,
+      "update_attempts": 282,
+      "optimizer_updates": 281,
+      "skipped_updates": 1,
+      "train_seconds": 1160.5544388950802,
+      "train_peak_allocated_bytes": 9504089088,
+      "validation": {
+        "accuracy": 0.8291708291708292,
+        "macro_f1": 0.8213322243005872,
+        "mean_latency_seconds": 0.7561923193388975,
+        "ece": 0.042823669441888756
+      }
+    },
+    {
+      "epoch": 2,
+      "checkpoint": "checkpoints/epoch-002",
+      "loss": 0.7342201949913908,
+      "samples": 9002,
+      "update_attempts": 282,
+      "optimizer_updates": 282,
+      "skipped_updates": 0,
+      "train_seconds": 1152.731227176264,
+      "train_peak_allocated_bytes": 9504089088,
+      "validation": {
+        "accuracy": 0.8731268731268731,
+        "macro_f1": 0.8686421243972451,
+        "mean_latency_seconds": 0.7453874674942959,
+        "ece": 0.034436502980146104
+      }
+    },
+    {
+      "epoch": 3,
+      "checkpoint": "checkpoints/epoch-003",
+      "loss": 0.5800399932827427,
+      "samples": 9002,
+      "update_attempts": 282,
+      "optimizer_updates": 282,
+      "skipped_updates": 0,
+      "train_seconds": 1154.417203664314,
+      "train_peak_allocated_bytes": 9504089088,
+      "validation": {
+        "accuracy": 0.8871128871128872,
+        "macro_f1": 0.8795143303224442,
+        "mean_latency_seconds": 0.7457398150025957,
+        "ece": 0.03060453862002427
+      }
+    },
+    {
+      "epoch": 4,
+      "checkpoint": "checkpoints/epoch-004",
+      "loss": 0.5021577778722783,
+      "samples": 9002,
+      "update_attempts": 282,
+      "optimizer_updates": 282,
+      "skipped_updates": 0,
+      "train_seconds": 1149.5904917833395,
+      "train_peak_allocated_bytes": 9504089088,
+      "validation": {
+        "accuracy": 0.8851148851148851,
+        "macro_f1": 0.8800515002852818,
+        "mean_latency_seconds": 0.7465568281441265,
+        "ece": 0.020995971869452148
+      }
+    }
+  ]
+}
