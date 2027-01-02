@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 600" width="1560" height="600">
+<rect width="100%" height="100%" fill="white"/>
+<polyline points="464.00,35.00 500.00,35.00" stroke="#315bb4" fill="none" stroke-width="5" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="510" y="43" text-anchor="start" font-weight="700" font-size="24" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#315bb4">原始概率</text>
+<polyline points="686.00,35.00 722.00,35.00" stroke="#008477" fill="none" stroke-width="5" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="732" y="43" text-anchor="start" font-weight="700" font-size="24" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#008477">全局温度</text>
+<polyline points="908.00,35.00 944.00,35.00" stroke="#c45224" fill="none" stroke-width="5" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="954" y="43" text-anchor="start" font-weight="700" font-size="24" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#c45224">熵自适应</text>
+<g transform="translate(23,307) rotate(-90)">
+<text x="0" y="0" text-anchor="middle" font-weight="400" font-size="21" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">实际准确率</text>
+</g>
+<text x="288.0" y="87" text-anchor="middle" font-weight="700" font-size="27" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#102a43">Base</text>
+<polyline points="94.00,497.00 482.00,497.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="94.00,497.00 94.00,109.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="94" y="535" text-anchor="middle" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">0%</text>
+<text x="82" y="503" text-anchor="end" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">0%</text>
+<polyline points="94.00,400.00 482.00,400.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="191.00,497.00 191.00,109.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="191.0" y="535" text-anchor="middle" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">25%</text>
+<text x="82" y="406.0" text-anchor="end" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">25%</text>
+<polyline points="94.00,303.00 482.00,303.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="288.00,497.00 288.00,109.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="288.0" y="535" text-anchor="middle" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">50%</text>
+<text x="82" y="309.0" text-anchor="end" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">50%</text>
+<polyline points="94.00,206.00 482.00,206.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="385.00,497.00 385.00,109.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="385.0" y="535" text-anchor="middle" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">75%</text>
+<text x="82" y="212.0" text-anchor="end" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">75%</text>
+<polyline points="94.00,109.00 482.00,109.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="482.00,497.00 482.00,109.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="482" y="535" text-anchor="middle" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">100%</text>
+<text x="82" y="115" text-anchor="end" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">100%</text>
+<polyline points="94.00,497.00 482.00,109.00" stroke="#46617a" fill="none" stroke-width="2" stroke-dasharray="8 6" stroke-linejoin="round"/>
+<circle cx="136.77834616034204" cy="497.0" r="3.779610292256463" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="161.72738636509237" cy="483.4651162790698" r="5.005188076161241" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="186.15798769833955" cy="474.4709677419355" r="5.691979429110343" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="210.08295605739227" cy="482.28909952606637" r="6.140849417742765" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="235.4927975881904" cy="466.6875" r="5.996101362875324" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="262.65610735717803" cy="463.4909090909091" r="6.207134902949093" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="287.73755806955234" cy="451.55855855855856" r="6.221679807060406" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="314.6507955514346" cy="447.30541871921184" r="6.080731908314823" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="339.80910669820565" cy="443.4190476190476" r="6.133397807202561" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="366.18916158804996" cy="412.4123222748815" r="6.140849417742765" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="390.6792434558481" cy="419.81720430107526" r="5.948915715327228" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="417.15430792776084" cy="411.6806282722513" r="5.988288829726827" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="444.3393131269535" cy="402.66274509803924" r="6.452836214198108" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="475.30132001751167" cy="323.6041379310345" r="8.822036061044615" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="114.80315242517261" cy="480.0485436893204" r="7.388887975596742" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="131.11271565243192" cy="454.45059717698155" r="9.561992095373192" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="157.3540696893907" cy="424.91256830601094" r="8.06631349874171" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="184.34535529090738" cy="417.9171974522293" r="6.831516603189849" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="209.55977792425065" cy="408.1807228915663" r="6.411972807857419" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="236.28059628802885" cy="343.9555555555555" r="5.900962670491369" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="263.04757542150287" cy="345.92035398230087" r="5.298503183186154" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="288.59054970418725" cy="329.62745098039215" r="5.183765364875807" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="314.4174236049856" cy="263.2051282051282" r="4.9096474142504025" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="340.32754452288725" cy="270.16923076923075" r="4.7432616094439295" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="363.82833280205966" cy="288.80487804878044" r="4.3845154809113245" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="393.39791085891505" cy="280.17647058823525" r="4.260797521258029" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="418.9657529997462" cy="167.2" r="3.9669875568304565" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="432.2597732432553" cy="109.0" r="3.3057883148625753" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="117.39758480028058" cy="479.88235294117646" r="4.783036953969485" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="133.87834637461023" cy="466.61886792452833" r="10.039775675292613" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="157.62954454391922" cy="425.9867374005305" r="8.937335096821474" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="184.82408629021472" cy="412.0964705882353" r="7.4575923849237125" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="209.269802586968" cy="381.72463768115944" r="6.592199340779421" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="234.73661385785286" cy="362.87654320987656" r="5.752094833763178" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="261.1356478471206" cy="306.2881355932203" r="5.348804614454577" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="287.32983687356693" cy="252.1904761904762" r="4.981734777227449" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="312.90977182594895" cy="269.1269841269841" r="4.716232660642066" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="337.2561559658161" cy="338.27272727272725" r="4.01418510567422" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="363.2540864308486" cy="264.20000000000005" r="4.184313050927584" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="392.32742678257426" cy="154.64705882352945" r="3.8915184769847424" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="406.01488328898455" cy="109.0" r="3.2162249910469343" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<text x="288.0" y="579" text-anchor="middle" font-weight="400" font-size="22" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">平均置信度</text>
+<g transform="translate(543,307) rotate(-90)">
+<text x="0" y="0" text-anchor="middle" font-weight="400" font-size="21" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">实际准确率</text>
+</g>
+<text x="808.0" y="87" text-anchor="middle" font-weight="700" font-size="27" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#102a43">SFT</text>
+<polyline points="614.00,497.00 1002.00,497.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="614.00,497.00 614.00,109.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="614" y="535" text-anchor="middle" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">0%</text>
+<text x="602" y="503" text-anchor="end" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">0%</text>
+<polyline points="614.00,400.00 1002.00,400.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="711.00,497.00 711.00,109.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="711.0" y="535" text-anchor="middle" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">25%</text>
+<text x="602" y="406.0" text-anchor="end" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">25%</text>
+<polyline points="614.00,303.00 1002.00,303.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="808.00,497.00 808.00,109.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="808.0" y="535" text-anchor="middle" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">50%</text>
+<text x="602" y="309.0" text-anchor="end" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">50%</text>
+<polyline points="614.00,206.00 1002.00,206.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="905.00,497.00 905.00,109.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="905.0" y="535" text-anchor="middle" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">75%</text>
+<text x="602" y="212.0" text-anchor="end" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">75%</text>
+<polyline points="614.00,109.00 1002.00,109.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="1002.00,497.00 1002.00,109.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="1002" y="535" text-anchor="middle" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">100%</text>
+<text x="602" y="115" text-anchor="end" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">100%</text>
+<polyline points="614.00,497.00 1002.00,109.00" stroke="#46617a" fill="none" stroke-width="2" stroke-dasharray="8 6" stroke-linejoin="round"/>
+<circle cx="689.8885155942181" cy="109.0" r="3.2162249910469343" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="697.3194258809599" cy="497.0" r="3.3745126703594157" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="732.1079080593228" cy="324.55555555555554" r="3.6486749731408024" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="759.3634988951698" cy="375.75" r="3.8648999641877366" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="784.099621660746" cy="345.17391304347825" r="4.036978628190898" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="808.7550581928292" cy="251.94736842105266" r="4.3329003626015625" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="833.7595114786211" cy="307.974358974359" r="4.350324636291815" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="859.377265997714" cy="299.33962264150944" r="4.574141695630377" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="885.960183480465" cy="224.71929824561403" r="4.632462883172253" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="911.5095727552197" cy="255.20289855072465" r="4.79609967038971" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="938.4257903079656" cy="211.38888888888886" r="4.834729889175453" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="964.2015275071467" cy="191.55319148936167" r="5.964727709185177" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="998.0711948846476" cy="118.88535031847135" r="13.837165489377554" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="674.6531967569815" cy="400.0" r="3.4324499820938685" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="708.770395677893" cy="351.5" r="3.6115766297251506" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="732.6532050796819" cy="389.22222222222223" r="3.9173649445877263" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="757.2110962257179" cy="310.76" r="4.081124955234671" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="781.8365622903069" cy="279.3414634146341" r="4.3845154809113245" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="808.0990070505899" cy="291.1224489795918" r="4.5135749373285385" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="833.3107945102829" cy="270.16923076923075" r="4.7432616094439295" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="859.1489632905207" cy="266.4492753623189" r="4.79609967038971" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="886.8757567936539" cy="219.10810810810813" r="4.860037703849107" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="912.9243798599738" cy="177.70833333333337" r="5.118563590811399" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="937.8637677825548" cy="190.27027027027026" r="5.630490547308718" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="965.656264348683" cy="134.78481012658227" r="6.843699516614947" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="993.6230555615302" cy="115.98292570373786" r="13.065499774690064" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="685.3192808250042" cy="367.6666666666667" r="3.3745126703594157" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="710.506688606753" cy="341.79999999999995" r="3.483493778415228" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="732.8518463358131" cy="413.8571428571429" r="3.8090398349558905" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="757.9096600074896" cy="303.0" r="4.059281795405699" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="783.7930494893199" cy="297.7567567567568" r="4.315245273654359" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="808.4695268914288" cy="283.98039215686276" r="4.544155298023998" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="835.7237730444264" cy="296.9375" r="4.729799928375473" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="859.7609723334889" cy="244.21212121212122" r="4.7566201313073595" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="885.6668954635971" cy="240.0810810810811" r="4.860037703849107" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="912.3838360404645" cy="179.88461538461542" r="5.205070897349485" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="937.9662574331344" cy="188.03703703703707" r="5.752094833763178" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="965.919363754171" cy="135.68194842406876" r="7.039416185153879" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="993.0979588271955" cy="115.38457921955808" r="12.972169064158301" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<text x="808.0" y="579" text-anchor="middle" font-weight="400" font-size="22" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">平均置信度</text>
+<g transform="translate(1063,307) rotate(-90)">
+<text x="0" y="0" text-anchor="middle" font-weight="400" font-size="21" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">实际准确率</text>
+</g>
+<text x="1328.0" y="87" text-anchor="middle" font-weight="700" font-size="27" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#102a43">Listwise</text>
+<polyline points="1134.00,497.00 1522.00,497.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="1134.00,497.00 1134.00,109.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="1134" y="535" text-anchor="middle" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">0%</text>
+<text x="1122" y="503" text-anchor="end" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">0%</text>
+<polyline points="1134.00,400.00 1522.00,400.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="1231.00,497.00 1231.00,109.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="1231.0" y="535" text-anchor="middle" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">25%</text>
+<text x="1122" y="406.0" text-anchor="end" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">25%</text>
+<polyline points="1134.00,303.00 1522.00,303.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="1328.00,497.00 1328.00,109.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="1328.0" y="535" text-anchor="middle" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">50%</text>
+<text x="1122" y="309.0" text-anchor="end" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">50%</text>
+<polyline points="1134.00,206.00 1522.00,206.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="1425.00,497.00 1425.00,109.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="1425.0" y="535" text-anchor="middle" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">75%</text>
+<text x="1122" y="212.0" text-anchor="end" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">75%</text>
+<polyline points="1134.00,109.00 1522.00,109.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="1522.00,497.00 1522.00,109.00" stroke="#dae2ea" fill="none" stroke-width="1.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="1522" y="535" text-anchor="middle" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">100%</text>
+<text x="1122" y="115" text-anchor="end" font-weight="400" font-size="20" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">100%</text>
+<polyline points="1134.00,497.00 1522.00,109.00" stroke="#46617a" fill="none" stroke-width="2" stroke-dasharray="8 6" stroke-linejoin="round"/>
+<circle cx="1206.069026960972" cy="497.0" r="3.2162249910469343" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="1230.7117083368578" cy="497.0" r="3.3057883148625753" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="1252.633582855381" cy="497.0" r="3.483493778415228" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="1279.5594798142033" cy="351.5" r="3.6115766297251506" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="1304.6396703652617" cy="346.1111111111111" r="3.9173649445877263" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="1327.9987923623687" cy="337.8205128205128" r="4.350324636291815" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="1353.1322324129083" cy="327.87179487179486" r="4.350324636291815" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="1378.4152383713565" cy="288.80487804878044" r="4.3845154809113245" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="1405.6924910763871" cy="241.08510638297875" r="4.482363854592588" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="1432.214212007253" cy="296.07142857142856" r="4.618079669911781" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="1458.505572907633" cy="230.94285714285712" r="4.8090680674665816" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="1485.0991314321636" cy="214.8181818181818" r="5.267786838055363" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="1519.843291955036" cy="123.67473524962179" r="14.118254557959375" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="1177.722039463178" cy="497.0" r="3.2162249910469343" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="1202.191290695123" cy="441.57142857142856" r="3.5720775535473552" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="1225.3219895705522" cy="386.14285714285717" r="3.5720775535473552" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="1251.204779021345" cy="346.1111111111111" r="3.9173649445877263" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="1277.1943320427968" cy="303.0" r="4.102535448674742" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="1303.0118395053214" cy="326.6585365853658" r="4.3845154809113245" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="1328.124016602942" cy="308.7058823529412" r="4.783036953969485" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="1355.2496681552987" cy="281.44444444444446" r="4.716232660642066" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="1379.351300163338" cy="255.96969696969697" r="4.7566201313073595" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="1406.4782015186927" cy="207.2278481012658" r="4.921849758307474" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="1432.047758967934" cy="212.4666666666667" r="4.872563351797078" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="1457.4610278736225" cy="175.2439024390244" r="5.769030961822649" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="1485.0637893896906" cy="142.61732851985562" r="6.598701064363273" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="1514.9251611612706" cy="116.80255941499087" r="13.114153642104904" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="1178.7716919402653" cy="497.0" r="3.3745126703594157" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="1199.2351267786432" cy="419.4" r="3.483493778415228" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="1224.7992859052263" cy="317.9230769230769" r="3.779610292256463" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="1251.9240097354614" cy="346.1111111111111" r="3.9173649445877263" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="1277.4738872827577" cy="344.57142857142856" r="4.1441551070947105" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="1302.6678366332244" cy="321.4761904761905" r="4.401298099490742" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="1327.1691759876426" cy="300.0153846153846" r="4.7432616094439295" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="1354.2629375299236" cy="276.13846153846157" r="4.7432616094439295" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="1378.8624815700668" cy="255.2950819672131" r="4.688771166247237" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="1405.5294996389302" cy="209.7792207792208" r="4.897366596101028" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="1431.6785938356456" cy="204.67123287671234" r="4.8474271333362555" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="1457.6301035133672" cy="179.325" r="5.7350538350313105" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="1485.2274405682524" cy="142.93155893536118" r="6.506580085511223" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<circle cx="1515.2521302440637" cy="116.91119166289081" r="13.157973005694373" fill="#c45224" stroke="white" stroke-width="1.4"/>
+<text x="1328.0" y="579" text-anchor="middle" font-weight="400" font-size="22" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">平均置信度</text>
+</svg>
