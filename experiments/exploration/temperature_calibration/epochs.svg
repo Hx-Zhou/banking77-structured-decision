@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 532" width="1560" height="532">
+<rect width="100%" height="100%" fill="white"/>
+<polyline points="590.00,32.00 626.00,32.00" stroke="#315bb4" fill="none" stroke-width="5" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="636" y="40" text-anchor="start" font-weight="700" font-size="24" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#315bb4">SFT</text>
+<polyline points="812.00,32.00 848.00,32.00" stroke="#008477" fill="none" stroke-width="5" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="858" y="40" text-anchor="start" font-weight="700" font-size="24" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#008477">Listwise</text>
+<text x="280" y="105" text-anchor="middle" font-weight="700" font-size="29" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#102a43">验证集准确率</text>
+<polyline points="92.00,418.00 458.00,418.00" stroke="#dae2ea" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="77" y="426.0" text-anchor="end" font-weight="400" font-size="21" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">84%</text>
+<polyline points="92.00,331.67 458.00,331.67" stroke="#dae2ea" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="77" y="339.6666666666667" text-anchor="end" font-weight="400" font-size="21" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">86%</text>
+<polyline points="92.00,245.33 458.00,245.33" stroke="#dae2ea" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="77" y="253.33333333333334" text-anchor="end" font-weight="400" font-size="21" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">88%</text>
+<polyline points="92.00,159.00 458.00,159.00" stroke="#dae2ea" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="77" y="167.0" text-anchor="end" font-weight="400" font-size="21" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">90%</text>
+<text x="92" y="460" text-anchor="middle" font-weight="400" font-size="22" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">1</text>
+<text x="214" y="460" text-anchor="middle" font-weight="400" font-size="22" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">2</text>
+<text x="336" y="460" text-anchor="middle" font-weight="400" font-size="22" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">3</text>
+<text x="458" y="460" text-anchor="middle" font-weight="400" font-size="22" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">4</text>
+<text x="275" y="505" text-anchor="middle" font-weight="400" font-size="22" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">训练轮次</text>
+<polyline points="92.00,361.25 214.00,180.13 336.00,231.88 458.00,193.07" stroke="#315bb4" fill="none" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="92" cy="361.2494172494176" r="8" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="214" cy="180.13053613053629" r="8" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="336" cy="231.87878787878776" r="8" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="458" cy="193.06759906759885" r="8" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<polyline points="92.00,378.50 214.00,231.88 336.00,210.32 458.00,214.63" stroke="#008477" fill="none" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="92" cy="378.49883449883436" r="8" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="214" cy="231.87878787878776" r="8" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="336" cy="210.3170163170162" r="8" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="458" cy="214.6293706293704" r="8" fill="#008477" stroke="white" stroke-width="1.4"/>
+<text x="790" y="105" text-anchor="middle" font-weight="700" font-size="29" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#102a43">原始校准误差</text>
+<polyline points="602.00,418.00 968.00,418.00" stroke="#dae2ea" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="587" y="426.0" text-anchor="end" font-weight="400" font-size="21" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">2%</text>
+<polyline points="602.00,331.67 968.00,331.67" stroke="#dae2ea" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="587" y="339.6666666666667" text-anchor="end" font-weight="400" font-size="21" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">4%</text>
+<polyline points="602.00,245.33 968.00,245.33" stroke="#dae2ea" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="587" y="253.33333333333334" text-anchor="end" font-weight="400" font-size="21" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">6%</text>
+<polyline points="602.00,159.00 968.00,159.00" stroke="#dae2ea" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="587" y="167.0" text-anchor="end" font-weight="400" font-size="21" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">8%</text>
+<text x="602" y="460" text-anchor="middle" font-weight="400" font-size="22" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">1</text>
+<text x="724" y="460" text-anchor="middle" font-weight="400" font-size="22" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">2</text>
+<text x="846" y="460" text-anchor="middle" font-weight="400" font-size="22" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">3</text>
+<text x="968" y="460" text-anchor="middle" font-weight="400" font-size="22" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">4</text>
+<text x="785" y="505" text-anchor="middle" font-weight="400" font-size="22" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">训练轮次</text>
+<polyline points="602.00,372.17 724.00,320.64 846.00,285.89 968.00,229.33" stroke="#315bb4" fill="none" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="602" cy="372.1680966801775" r="8" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="724" cy="320.63701080906907" r="8" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="846" cy="285.88790522363695" r="8" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="968" cy="229.33430301200488" r="8" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<polyline points="602.00,214.98 724.00,281.52 846.00,221.16 968.00,197.46" stroke="#008477" fill="none" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="602" cy="214.97806888771206" r="8" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="724" cy="281.5203121995358" r="8" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="846" cy="221.15766464201792" r="8" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="968" cy="197.46323987892603" r="8" fill="#008477" stroke="white" stroke-width="1.4"/>
+<text x="1300" y="105" text-anchor="middle" font-weight="700" font-size="29" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#102a43">全局温度</text>
+<polyline points="1112.00,418.00 1478.00,418.00" stroke="#dae2ea" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="1097" y="426.0" text-anchor="end" font-weight="400" font-size="21" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">1.00</text>
+<polyline points="1112.00,331.67 1478.00,331.67" stroke="#dae2ea" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="1097" y="339.6666666666667" text-anchor="end" font-weight="400" font-size="21" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">1.25</text>
+<polyline points="1112.00,245.33 1478.00,245.33" stroke="#dae2ea" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="1097" y="253.33333333333334" text-anchor="end" font-weight="400" font-size="21" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">1.50</text>
+<polyline points="1112.00,159.00 1478.00,159.00" stroke="#dae2ea" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="1097" y="167.0" text-anchor="end" font-weight="400" font-size="21" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">1.75</text>
+<text x="1112" y="460" text-anchor="middle" font-weight="400" font-size="22" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">1</text>
+<text x="1234" y="460" text-anchor="middle" font-weight="400" font-size="22" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">2</text>
+<text x="1356" y="460" text-anchor="middle" font-weight="400" font-size="22" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">3</text>
+<text x="1478" y="460" text-anchor="middle" font-weight="400" font-size="22" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">4</text>
+<text x="1295" y="505" text-anchor="middle" font-weight="400" font-size="22" font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#46617a">训练轮次</text>
+<polyline points="1112.00,367.86 1234.00,339.09 1356.00,329.39 1478.00,241.18" stroke="#315bb4" fill="none" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="1112" cy="367.8612237435379" r="8" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="1234" cy="339.09293530078025" r="8" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="1356" cy="329.3946876045156" r="8" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<circle cx="1478" cy="241.17714007757195" r="8" fill="#315bb4" stroke="white" stroke-width="1.4"/>
+<polyline points="1112.00,305.35 1234.00,310.42 1356.00,256.33 1478.00,184.60" stroke="#008477" fill="none" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="1112" cy="305.3505256562463" r="8" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="1234" cy="310.41520535212914" r="8" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="1356" cy="256.3324366580059" r="8" fill="#008477" stroke="white" stroke-width="1.4"/>
+<circle cx="1478" cy="184.60152289307436" r="8" fill="#008477" stroke="white" stroke-width="1.4"/>
+</svg>
