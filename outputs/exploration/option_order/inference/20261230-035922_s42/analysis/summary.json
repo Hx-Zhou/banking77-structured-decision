@@ -1,0 +1,218 @@
+{
+  "definitions": {
+    "coverage": "Both original and reordered predictions are valid, divided by all samples.",
+    "flip_rate": "Different predictions after official-ID alignment, divided by both-valid samples.",
+    "relative_accuracy_change": "(reordered accuracy - original accuracy) / original accuracy."
+  },
+  "permutations": [
+    {
+      "name": "permutation-000",
+      "methods": {
+        "text_generation": {
+          "original_metrics": {
+            "accuracy": 0.8967532467532467,
+            "macro_f1": 0.901630282213621,
+            "mean_latency_seconds": 0.9654113541156139,
+            "invalid_output_rate": 0.016233766233766232
+          },
+          "reordered_metrics": {
+            "accuracy": 0.8568181818181818,
+            "macro_f1": 0.8566418858141003,
+            "mean_latency_seconds": 0.9730548030271969,
+            "invalid_output_rate": 0.011363636363636364
+          },
+          "sample_count": 3080,
+          "both_valid_count": 2998,
+          "coverage": 0.9733766233766233,
+          "flip_count": 277,
+          "flip_rate": 0.0923949299533022,
+          "agreement_rate": 0.9076050700466978,
+          "accuracy_original": 0.8967532467532467,
+          "accuracy_reordered": 0.8568181818181818,
+          "accuracy_change": -0.039935064935064934,
+          "relative_accuracy_change": -0.0445329471397538,
+          "original_valid_rate": 0.9837662337662337,
+          "reordered_valid_rate": 0.9886363636363636,
+          "original_invalid_output_rate": 0.016233766233766267,
+          "reordered_invalid_output_rate": 0.011363636363636354
+        },
+        "structured_probability": {
+          "original_metrics": {
+            "accuracy": 0.9081168831168831,
+            "macro_f1": 0.9082578572279291,
+            "mean_latency_seconds": 0.7269441905171404,
+            "ece": 0.04766977376961956
+          },
+          "reordered_metrics": {
+            "accuracy": 0.8694805194805195,
+            "macro_f1": 0.8652908435006237,
+            "mean_latency_seconds": 0.7275990611726914,
+            "ece": 0.07475570647333271
+          },
+          "sample_count": 3080,
+          "both_valid_count": 3080,
+          "coverage": 1.0,
+          "flip_count": 300,
+          "flip_rate": 0.09740259740259741,
+          "agreement_rate": 0.9025974025974026,
+          "accuracy_original": 0.9081168831168831,
+          "accuracy_reordered": 0.8694805194805195,
+          "accuracy_change": -0.03863636363636358,
+          "relative_accuracy_change": -0.04254558455488017,
+          "original_valid_rate": 1.0,
+          "reordered_valid_rate": 1.0,
+          "original_invalid_output_rate": 0.0,
+          "reordered_invalid_output_rate": 0.0
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "text_generation": {
+      "permutation_count": 1,
+      "sample_count": {
+        "mean": 3080.0,
+        "min": 3080.0,
+        "max": 3080.0
+      },
+      "both_valid_count": {
+        "mean": 2998.0,
+        "min": 2998.0,
+        "max": 2998.0
+      },
+      "coverage": {
+        "mean": 0.9733766233766233,
+        "min": 0.9733766233766233,
+        "max": 0.9733766233766233
+      },
+      "flip_count": {
+        "mean": 277.0,
+        "min": 277.0,
+        "max": 277.0
+      },
+      "flip_rate": {
+        "mean": 0.0923949299533022,
+        "min": 0.0923949299533022,
+        "max": 0.0923949299533022
+      },
+      "agreement_rate": {
+        "mean": 0.9076050700466978,
+        "min": 0.9076050700466978,
+        "max": 0.9076050700466978
+      },
+      "accuracy_original": {
+        "mean": 0.8967532467532467,
+        "min": 0.8967532467532467,
+        "max": 0.8967532467532467
+      },
+      "accuracy_reordered": {
+        "mean": 0.8568181818181818,
+        "min": 0.8568181818181818,
+        "max": 0.8568181818181818
+      },
+      "accuracy_change": {
+        "mean": -0.039935064935064934,
+        "min": -0.039935064935064934,
+        "max": -0.039935064935064934
+      },
+      "relative_accuracy_change": {
+        "mean": -0.0445329471397538,
+        "min": -0.0445329471397538,
+        "max": -0.0445329471397538
+      },
+      "original_valid_rate": {
+        "mean": 0.9837662337662337,
+        "min": 0.9837662337662337,
+        "max": 0.9837662337662337
+      },
+      "reordered_valid_rate": {
+        "mean": 0.9886363636363636,
+        "min": 0.9886363636363636,
+        "max": 0.9886363636363636
+      },
+      "original_invalid_output_rate": {
+        "mean": 0.016233766233766267,
+        "min": 0.016233766233766267,
+        "max": 0.016233766233766267
+      },
+      "reordered_invalid_output_rate": {
+        "mean": 0.011363636363636354,
+        "min": 0.011363636363636354,
+        "max": 0.011363636363636354
+      }
+    },
+    "structured_probability": {
+      "permutation_count": 1,
+      "sample_count": {
+        "mean": 3080.0,
+        "min": 3080.0,
+        "max": 3080.0
+      },
+      "both_valid_count": {
+        "mean": 3080.0,
+        "min": 3080.0,
+        "max": 3080.0
+      },
+      "coverage": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "flip_count": {
+        "mean": 300.0,
+        "min": 300.0,
+        "max": 300.0
+      },
+      "flip_rate": {
+        "mean": 0.09740259740259741,
+        "min": 0.09740259740259741,
+        "max": 0.09740259740259741
+      },
+      "agreement_rate": {
+        "mean": 0.9025974025974026,
+        "min": 0.9025974025974026,
+        "max": 0.9025974025974026
+      },
+      "accuracy_original": {
+        "mean": 0.9081168831168831,
+        "min": 0.9081168831168831,
+        "max": 0.9081168831168831
+      },
+      "accuracy_reordered": {
+        "mean": 0.8694805194805195,
+        "min": 0.8694805194805195,
+        "max": 0.8694805194805195
+      },
+      "accuracy_change": {
+        "mean": -0.03863636363636358,
+        "min": -0.03863636363636358,
+        "max": -0.03863636363636358
+      },
+      "relative_accuracy_change": {
+        "mean": -0.04254558455488017,
+        "min": -0.04254558455488017,
+        "max": -0.04254558455488017
+      },
+      "original_valid_rate": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "reordered_valid_rate": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "original_invalid_output_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "reordered_invalid_output_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  }
+}
